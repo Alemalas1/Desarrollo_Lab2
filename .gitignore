@@ -1,0 +1,13 @@
+# Carpeta de salida de compilación
+# Aquí se guardan el binario, los objetos y la documentación
+build/
+
+# Archivos temporales del sistema o editores
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Archivos de respaldo de editores
+*~
+*.bak
+*.swp
