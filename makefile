@@ -6,6 +6,7 @@ INC_DIR = ./inc
 BUILD_DIR = ./build
 OBJ_DIR = $(BUILD_DIR)/obj
 BIN_DIR = $(BUILD_DIR)/bin
+DOC_DIR = ./doc
 
 SRC_FILES = $(wildcard $(SRC_DIR)/*.c)
 OBJ_FILES = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRC_FILES))
@@ -20,6 +21,12 @@ all: $(OBJ_DIR) $(BIN_DIR) $(OBJ_FILES)
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
 	gcc -c $< -o $@ -I $(INC_DIR)
 
+# --- NUEVA REGLA PARA DOXYGEN ---
+doc:
+	doxygen Doxyfile
+	@echo "Documentación generada en la carpeta $(DOC_DIR)"
+# --------------------------------
+
 # ==========================================
 # 3. REGLAS DE UTILIDAD (Carpetas y Limpieza)
 # ==========================================
@@ -30,7 +37,7 @@ $(BIN_DIR):
 	mkdir -p $(BIN_DIR)
 
 clean:
-	rm -rf $(BUILD_DIR)
-	@echo "Carpeta build eliminada."
+	rm -rf $(BUILD_DIR) $(DOC_DIR)
+	@echo "Carpetas build y doc eliminadas."
 
-.PHONY: all clean
+.PHONY: all clean doc
